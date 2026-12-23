@@ -33,32 +33,33 @@ footer{text-align:center;color:#8b96a8;font-size:10px;margin:22px 0}
 </style></head>
 <body>
 <header><div class="top"><div class="logo">✦</div><div><div class="brand">RemoteCareer AI</div><div class="tag">Smart Hybrid · personal job agent</div></div><span class="pill green" style="margin-left:auto">Mode 3 selected</span></div>
-<h1>Automation with your approval where it matters.</h1><p>Discover opportunities, check fit, prepare applications and route sensitive decisions to you.</p></header>
+<h1>Your AI job search starts here.</h1><p>Find relevant remote recruitment opportunities automatically. Review India eligibility and choose which roles to pursue.</p></header>
 <main>
 <section id="home">
-<div class="stats">
-<div class="stat"><b id="nJobs">0</b><span>Opportunities added</span></div>
-<div class="stat"><b id="nReview">0</b><span>Need your review</span></div>
-<div class="stat"><b id="nReady">0</b><span>Eligible for auto route*</span></div>
+<div class="panel" style="margin-top:0">
+ <div class="row"><b>Find jobs automatically</b><span class="pill green">Live public feeds</span></div>
+ <p class="muted">Search public remote-job feeds for Talent Acquisition, Technical Recruiter and related roles. Results are filtered and ranked against your saved career profile.</p>
+ <div class="two"><div><label>Search focus</label><select id="quickFocus"><option value="all">All matching recruitment roles</option><option value="senior">Senior / Partner roles</option><option value="technical">Technical Recruiter roles</option><option value="talent">Talent Acquisition roles</option></select></div><div><label>Work location</label><select id="quickLocation"><option value="india">India eligible / worldwide remote only</option><option value="anyremote">All remote roles (eligibility to verify)</option></select></div></div>
+ <button id="searchBtn" onclick="discoverJobs()" style="width:100%;padding:14px;font-size:15px">⌕ Find my matching jobs</button>
+ <p id="searchStatus" class="muted" style="margin-bottom:0">Tap to search live public feeds. No job links needed.</p>
 </div>
-<div class="section">Your agent workspace</div>
-<div class="grid">
-<button class="tile" onclick="show('addjob')"><span class="ico">⌕</span><b>Add / analyse job</b><small>Paste a job or add a career-page link</small></button>
-<button class="tile" onclick="show('rules')"><span class="ico">⚙</span><b>Smart rules</b><small>Set your matching and approval boundaries</small></button>
-<button class="tile" onclick="show('review')"><span class="ico">✓</span><b>Approval centre</b><small>Review uncertain or sensitive applications</small></button>
-<button class="tile" onclick="show('tracker')"><span class="ico">▤</span><b>Application tracker</b><small>Keep a record of each application</small></button>
+<div class="stats" style="margin-top:12px">
+ <div class="stat"><b id="nJobs">0</b><span>Matching jobs found</span></div>
+ <div class="stat"><b id="nReview">0</b><span>Need your review</span></div>
+ <div class="stat"><b id="nReady">0</b><span>Strong matches</span></div>
 </div>
-<div class="section">Current automation policy</div>
-<div class="panel">
-<div class="row"><b>Smart Hybrid</b><span class="pill green">Selected</span></div>
-<p class="muted">Automatically discover and prepare. Route clear, high-fit applications to the authorised submission path only when all required checks pass. Pause for your approval whenever an answer is sensitive, missing, uncertain or outside your rules.</p>
-<div class="success">No application will be submitted by this prototype. The submission connector is not yet connected. The dashboard can classify and prepare sample applications locally.</div>
+<div class="section">Your personalised job matches</div>
+<div class="panel"><div class="row"><b>Latest opportunities</b><span class="muted" id="feedUpdated">Not searched yet</span></div><div id="jobFeed" class="muted" style="margin-top:10px">Your matching jobs will appear here after you tap “Find my matching jobs”.</div></div>
+<div class="section">Your matching profile</div>
+<div class="panel"><div class="row"><span class="muted">Experience</span><b>5.7+ years · Talent Acquisition</b></div><div class="row"><span class="muted">Target compensation</span><b>₹12–15 LPA</b></div><div class="row"><span class="muted">Priority roles</span><b>Senior TA · Technical Recruiter</b></div><div class="row"><span class="muted">Location</span><b>Remote · India eligible</b></div><div class="row"><span class="muted">Priority employers</span><b>Product companies</b></div><button class="secondary" onclick="show('profile')">Review my career profile</button></div>
+<div class="section">Other workspace tools</div><div class="grid">
+<button class="tile" onclick="show('rules')"><span class="ico">⚙</span><b>Smart rules</b><small>Matching and approval boundaries</small></button>
+<button class="tile" onclick="show('review')"><span class="ico">✓</span><b>Approval centre</b><small>Review selected opportunities</small></button>
+<button class="tile" onclick="show('tracker')"><span class="ico">▤</span><b>Application tracker</b><small>Track your applications</small></button>
+<button class="tile" onclick="show('profile')"><span class="ico">♙</span><b>Career profile</b><small>Update experience and preferences</small></button>
 </div>
-<div class="section">Your saved career preferences</div>
-<div class="panel"><div class="row"><span class="muted">Experience</span><b>5.7 years · Technical Talent Acquisition</b></div><div class="row"><span class="muted">Target compensation</span><b>₹12–15 LPA</b></div><div class="row"><span class="muted">Joining</span><b>Immediate (verify current status)</b></div><div class="row"><span class="muted">Work preference</span><b>Remote · India eligible</b></div><div class="row"><span class="muted">Latest employer on CV</span><b>GSPANN Technologies</b></div></div>
-<div class="section">Important</div><div class="notice">*“Eligible for auto route” means the local rule-check found no review trigger. It does not mean an application has been sent. Actual automatic submission requires a permitted integration, verified profile data, user-authorised account access and a successful platform confirmation.</div>
+<div class="notice" style="margin-top:14px">The first live-search connection uses public feeds from Remotive and Arbeitnow. Coverage is not every job board or every employer. A “remote” label does not guarantee that India is eligible; uncertain country restrictions are marked for checking. AI model-based CV tailoring and application submission are not connected yet.</div>
 </section>
-
 <section id="addjob" class="hidden">
 <div class="section" style="margin-top:5px">Add and analyse an opportunity</div>
 <div class="panel">
@@ -120,11 +121,11 @@ footer{text-align:center;color:#8b96a8;font-size:10px;margin:22px 0}
 <button onclick="saveProfile()">Save profile</button> <button class="secondary" onclick="exportProfile()">Export profile</button>
 <div id="profileMsg" class="muted"></div>
 </div></section>
-<footer>RemoteCareer AI · Smart Hybrid build · Local prototype only · Not connected to employer systems</footer>
+<footer>RemoteCareer AI · Public-feed discovery build · Verify eligibility before applying</footer>
 </main>
 <nav>
 <button class="active" data-page="home" onclick="show('home')">⌂<br>Home</button>
-<button data-page="addjob" onclick="show('addjob')">⌕<br>Add job</button>
+<button data-page="discover" onclick="show('home');document.getElementById('quickFocus').focus()">⌕<br>Find jobs</button>
 <button data-page="review" onclick="show('review')">✓<br>Review</button>
 <button data-page="tracker" onclick="show('tracker')">▤<br>Tracker</button>
 <button data-page="profile" onclick="show('profile')">♙<br>Profile</button>
@@ -140,7 +141,7 @@ const sensitivePatterns=[
 ['Relocation / location commitment','relocat|move to|willing to travel|work from which country'],
 ['Personal declaration / unknown answer','certify|attest|I declare|legally authorised|accurate and complete']
 ];
-function show(p){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo(0,0)}
+function show(p){if(p==='discover')p='home';document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo(0,0)}
 function getProfile(){let d={};profileIds.forEach(i=>d[i]=document.getElementById(i).value);return d}
 function saveProfile(){localStorage.setItem('rcai_v2_profile',JSON.stringify(getProfile()));document.getElementById('profileMsg').textContent='Saved on this device. Check the employment dates and all details before use.'}
 function loadProfile(){try{let d=JSON.parse(localStorage.getItem('rcai_v2_profile')||'{}');profileIds.forEach(i=>{if(d[i]!==undefined)document.getElementById(i).value=d[i]})}catch(e){}}
@@ -174,6 +175,16 @@ document.getElementById('allList').innerHTML=a.length?a.map(x=>`<div class="job"
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function exportData(){let blob=new Blob([JSON.stringify(records(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RemoteCareerAI-opportunities.json';a.click();URL.revokeObjectURL(a.href)}
 function exportProfile(){let blob=new Blob([JSON.stringify(getProfile(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RemoteCareerAI-career-profile.json';a.click();URL.revokeObjectURL(a.href)}
+
+function plainText(html){let d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||d.innerText||'').replace(/\s+/g,' ').trim()}
+function scoreJob(j){let t=(j.title+' '+j.description+' '+(j.tags||[]).join(' ')).toLowerCase();let strong=['talent acquisition','technical recruiter','senior recruiter','recruitment partner','talent partner','talent acquisition partner','recruiter','recruiting','talent sourcer','sourcing'];let skills=['technical','engineering','product','cloud','data','software','stakeholder','full cycle','end-to-end','senior'];let a=strong.filter(x=>t.includes(x)).length,b=skills.filter(x=>t.includes(x)).length;return Math.min(98,Math.round(42+a*8+b*2))}
+function indiaStatus(j){let loc=(j.location||'').toLowerCase(),txt=(plainText(j.description)+' '+loc).toLowerCase();if(/india|anywhere|worldwide|global|work from anywhere|remote - worldwide|remote worldwide/.test(loc+' '+txt))return 'Possible India eligibility — verify employer restrictions';if(/united states only|us only|usa only|uk only|united kingdom only|europe only|must be based in|must reside in/.test(txt))return 'Country restriction may exclude India';return 'India eligibility not confirmed'}
+function relevant(j){let t=(j.title+' '+j.description+' '+(j.tags||[]).join(' ')).toLowerCase();return /talent acquisition|technical recruiter|senior recruiter|recruitment|recruiter|talent partner|talent sourc|people partner|hr business partner/.test(t)}
+function renderFeed(jobs){let el=document.getElementById('jobFeed');if(!jobs.length){el.innerHTML='No strong matches found in the connected feeds. Try broadening the search focus later.';return}el.innerHTML=jobs.map(j=>{let st=indiaStatus(j),score=scoreJob(j);return `<div class="job"><div class="row"><b>${esc(j.title)}</b><span class="pill ${score>=75?'green':''}">${score}% indicative match</span></div><small><b>${esc(j.company)}</b> · ${esc(j.location||'Remote location not specified')}<br>Source: ${esc(j.source)} · ${st}<br>${j.salary?'Salary: '+esc(j.salary)+' · ':''}${j.postedAt?'Posted: '+esc(j.postedAt.slice(0,10)):''}</small><p class="muted">${esc(plainText(j.description).slice(0,260))}${plainText(j.description).length>260?'…':''}</p><div class="actions"><button onclick="saveDiscoveredJob('${encodeURIComponent(j.id)}')">Save to my tracker</button><button class="secondary" onclick="window.open('${esc(j.url)}','_blank','noopener')">View employer vacancy ↗</button></div></div>`}).join('')}
+let latestDiscovered=[];
+async function discoverJobs(){let btn=document.getElementById('searchBtn'),status=document.getElementById('searchStatus');btn.disabled=true;btn.textContent='Searching public job feeds…';status.textContent='Checking available remote-job sources and matching role titles.';document.getElementById('jobFeed').textContent='Searching…';try{let r=await fetch('/api/jobs');if(!r.ok)throw new Error('Job feed service returned '+r.status);let data=await r.json();let focus=document.getElementById('quickFocus').value,loc=document.getElementById('quickLocation').value;let jobs=(data.jobs||[]).filter(relevant).map(j=>({...j,score:scoreJob(j)}));if(focus==='senior')jobs=jobs.filter(j=>/senior|lead|partner|manager|head/.test(j.title.toLowerCase()));if(focus==='technical')jobs=jobs.filter(j=>/technical|engineering|technology|tech recruiter/.test(j.title.toLowerCase()));if(focus==='talent')jobs=jobs.filter(j=>/talent acquisition|talent partner|talent/.test(j.title.toLowerCase()));jobs=jobs.filter(j=>j.remote || /remote|anywhere|worldwide/i.test(j.location));if(loc==='india')jobs=jobs.filter(j=>!/^Country restriction may exclude India/.test(indiaStatus(j)));jobs.sort((a,b)=>b.score-a.score);latestDiscovered=jobs;localStorage.setItem('rcai_discovered',JSON.stringify(jobs));renderFeed(jobs);document.getElementById('nJobs').textContent=jobs.length;document.getElementById('nReady').textContent=jobs.filter(j=>j.score>=75).length;document.getElementById('feedUpdated').textContent='Updated '+new Date(data.fetchedAt||Date.now()).toLocaleTimeString();status.textContent=`Found ${jobs.length} relevant vacancies from ${(data.sources||[]).join(' and ')||'available sources'}. ${data.errors&&data.errors.length?'Some feeds were unavailable.':''} Please verify India eligibility on each employer page.`;}catch(e){document.getElementById('jobFeed').innerHTML='Could not load the job feeds right now. Please try again later.';status.textContent=e.message+' — this requires the updated Vercel deployment.';}finally{btn.disabled=false;btn.textContent='⌕ Find my matching jobs';}}
+function saveDiscoveredJob(id){let j=latestDiscovered.find(x=>x.id===decodeURIComponent(id));if(!j)return;let a=records();if(a.some(x=>x.url===j.url)){alert('This vacancy is already in your tracker.');return}a.unshift({id:Date.now(),company:j.company,role:j.title,url:j.url,jd:plainText(j.description),questions:'',remote:'remote',eligibility:'unknown',score:j.score,hits:['India eligibility and application declarations must be verified'],why:['Confirm India eligibility and review employer application requirements'],state:'Saved from job discovery',created:new Date().toISOString(),status:'Analysed'});saveRecords(a);alert('Saved to your application tracker and approval centre. Check eligibility before applying.');}
+
 loadProfile();loadRules();render();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
